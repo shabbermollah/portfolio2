@@ -349,29 +349,29 @@ const TOUR_STEPS = [
     target: 'theme',
     titleEn: 'Dark / light mode',
     titleBn: 'ডার্ক / লাইট মোড',
-    bodyEn: 'Tap this button to switch between dark and light mode.',
-    bodyBn: 'এই বোতামে চাপ দিলে ডার্ক আর লাইট মোড বদলাতে পারবেন।',
+    bodyEn: 'Tap to switch dark / light.',
+    bodyBn: 'ডার্ক/লাইট বদলাতে চাপ দিন।',
   },
   {
     target: 'lang',
     titleEn: 'Bangla / English',
     titleBn: 'বাংলা / English',
-    bodyEn: 'Tap this button to read the whole site in Bangla or English.',
-    bodyBn: 'এই বোতামে চাপ দিলে পুরো সাইট বাংলা বা English-এ পড়তে পারবেন।',
+    bodyEn: 'Read in Bangla or English.',
+    bodyBn: 'বাংলা বা English-এ পড়ুন।',
   },
   {
     target: 'contact-form',
     titleEn: 'Send me an email',
     titleBn: 'ইমেইল পাঠান',
-    bodyEn: 'You can send me an email right from here — just fill in this form.',
-    bodyBn: 'এখান থেকে আমাকে ইমেইল পাঠাতে পারবেন — শুধু এই ফর্মটা পূরণ করুন।',
+    bodyEn: 'Send me an email from here.',
+    bodyBn: 'এখান থেকে ইমেইল পাঠান।',
   },
   {
     target: 'social',
     titleEn: 'Find me on social media',
     titleBn: 'সোশ্যাল মিডিয়ায় আমি',
-    bodyEn: 'My Facebook, Instagram and Threads links are here — come say hello.',
-    bodyBn: 'আমার Facebook, Instagram আর Threads লিংক এখানে আছে — এসে হাই বলুন।',
+    bodyEn: 'My social links are here.',
+    bodyBn: 'আমার সোশ্যাল লিংক এখানে।',
   },
 ]
 
@@ -383,8 +383,8 @@ function CoachTour({ step, rect, onNext, onBack, onClose }) {
   const last = step === TOUR_STEPS.length - 1
   const vw = window.innerWidth
   const vh = window.innerHeight
-  const cardW = Math.min(320, vw - 24)
-  const cardH = 352
+  const cardW = Math.min(264, vw - 24)
+  const cardH = 168
   // below target if it fits, above if that fits, else pinned to viewport bottom
   const placement = rect.bottom + 18 + cardH < vh ? 'below'
     : rect.top - 18 - cardH > 72 ? 'above' : 'bottom'
@@ -408,7 +408,7 @@ function CoachTour({ step, rect, onNext, onBack, onClose }) {
           borderRadius: rect.height > 100 ? 20 : 9999,
           transition: rect.height > 100 ? 'none' : undefined,
         }} />
-      <div className="tour-card absolute rounded-2xl border p-5 text-left"
+      <div className="tour-card absolute rounded-2xl border p-4 text-left"
         style={{ left: cardLeft, top: cardTop, width: cardW, background: 'var(--panel)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
         {placement !== 'bottom' && (
           <span aria-hidden="true" className={`absolute h-3.5 w-3.5 rotate-45 ${placement === 'below' ? '-top-[7px] border-l border-t' : '-bottom-[7px] border-b border-r'}`}
@@ -416,13 +416,10 @@ function CoachTour({ step, rect, onNext, onBack, onClose }) {
         )}
         <div aria-live="polite">
           <p className="ed-mono">{step + 1} / {TOUR_STEPS.length}</p>
-          <h2 className="mt-1.5 font-serif text-lg font-medium">
-            {info.titleEn} <span style={{ color: 'var(--acc)' }}>· {info.titleBn}</span>
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--mut)' }}>{info.bodyEn}</p>
-          <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--mut)' }}>{info.bodyBn}</p>
+          <p className="mt-1 text-[13px] leading-snug" style={{ color: 'var(--mut)' }}>{info.bodyEn}</p>
+          <p className="mt-0.5 text-[13px] leading-snug" style={{ color: 'var(--mut)' }}>{info.bodyBn}</p>
         </div>
-        <div className="mt-4 flex flex-col gap-1">
+        <div className="mt-2.5 flex flex-col">
           <div className="flex items-center justify-between gap-2">
             <div className="flex shrink-0 gap-1.5" aria-hidden="true">
               {TOUR_STEPS.map((_, i) => (
